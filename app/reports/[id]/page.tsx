@@ -7518,6 +7518,14 @@ export default function ReportDetailPage() {
           line-height: 1.65 !important;
         }
 
+        /* '기간 유형' 선택칸이 좁아 글자가 잘리던 문제 */
+        @media (min-width: 1024px) {
+          .etrylue-report-edit [class*="lg:grid-cols-[150px_"] {
+            grid-template-columns: 200px minmax(0, 1fr) auto !important;
+            gap: 14px !important;
+          }
+        }
+
         /* 입력 */
         .etrylue-report-edit .etrylue-field {
           min-height: 46px;
