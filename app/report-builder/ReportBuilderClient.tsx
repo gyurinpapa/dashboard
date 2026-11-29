@@ -8020,7 +8020,9 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
           .sparkleShell > .shellAccount > div:first-child {
             flex-direction: column;
             align-items: flex-start !important;
-            gap: 12px !important;
+            justify-content: center !important;
+            align-self: center;
+            gap: 14px !important;
           }
 
           .sparkleShell > .shellAccount > div:last-child {
@@ -8116,7 +8118,9 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
           }
 
           .sparkleShell > .shellStep1 .panelCard > div:first-child {
+            flex: 1;
             grid-template-columns: minmax(0, 1fr) !important;
+            align-content: space-evenly;
             gap: 20px !important;
           }
 
