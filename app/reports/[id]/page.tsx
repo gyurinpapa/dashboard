@@ -5525,9 +5525,9 @@ export default function ReportDetailPage() {
             />
           </div>
 
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3 pr-24">
+      <div className="editHero mb-5 flex flex-wrap items-center justify-between gap-3 pr-24">
         <div>
-          <div className="text-3xl font-black tracking-[-0.03em] text-[#f7f7ff]">리포트 편집</div>
+          <div className="editHeroTitle text-3xl font-black tracking-[-0.03em] text-[#f7f7ff]">리포트 편집</div>
           <div className="mt-1.5 text-sm leading-6 text-[#d7d5ec]">
             업로드/파싱/소재 매칭/다운로드/발행까지 한 화면에서 진행합니다.
           </div>
@@ -7158,7 +7158,7 @@ export default function ReportDetailPage() {
         </div>
       ) : null}
 
-      <div className="mt-5">
+      <div className="editActionDock mt-5">
         <DownloadPanel
           onDownloadPdf={handleDownloadPdf}
           onDownloadPng={handleDownloadPng}
@@ -7176,7 +7176,7 @@ export default function ReportDetailPage() {
         />
       </div>
 
-      <div className="mt-3 text-xs leading-5 text-[#bbb8d4]">
+      <div className="editMetaLine mt-3 text-xs leading-5 text-[#bbb8d4]">
         저장된 데이터:{" "}
         {rowsMetaLoaded ? formatInt(rowsMetaCount) : "-"}개{" "}
         <span className="text-[#aaa6c9]">·</span> 미리보기 데이터:{" "}
@@ -7369,6 +7369,271 @@ export default function ReportDetailPage() {
         .etrylue-report-edit .etrylue-file-input:hover::file-selector-button {
           border-color: rgba(33, 223, 243, 0.4);
           background: #403184;
+        }
+      
+        /* ================= Sparkle skin (리포트 편집) =================
+           기능·배경은 그대로, 스타일만 덧씌움. 내보내기용 ReportTemplate(.etrylue-report-edit 밖)에는 영향 없음 */
+        .etrylue-report-edit {
+          --sp-pink: #ff8fd8;
+          --sp-lav: #b9a4ff;
+          --sp-sky: #7fe3ff;
+          --sp-gold: #ffe7a3;
+          --sp-ink: #2a1450;
+          --sp-grad: linear-gradient(120deg, var(--sp-pink), var(--sp-lav) 45%, var(--sp-sky));
+          --sp-pearl: linear-gradient(120deg, rgba(255, 143, 216, 0.75), rgba(185, 164, 255, 0.55), rgba(127, 227, 255, 0.75), rgba(255, 231, 163, 0.6), rgba(255, 143, 216, 0.75));
+          --sp-panel: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.05));
+          --sp-card: rgba(255, 255, 255, 0.055);
+          --sp-card-line: rgba(255, 220, 250, 0.16);
+          --sp-glow: 0 18px 44px -18px rgba(255, 120, 220, 0.45), 0 0 36px -14px rgba(140, 200, 255, 0.4);
+          isolation: isolate;
+          max-width: 1760px !important;
+          padding: clamp(22px, 2vw, 36px) clamp(20px, 2.4vw, 44px) 56px !important;
+        }
+
+        /* 반짝이 별가루 */
+        .etrylue-report-edit::before {
+          content: "";
+          position: fixed;
+          inset: 0;
+          z-index: -1;
+          pointer-events: none;
+          background-image:
+            radial-gradient(1.6px 1.6px at 8% 12%, #fff 60%, transparent 61%),
+            radial-gradient(1.2px 1.2px at 22% 68%, #ffd6f5 60%, transparent 61%),
+            radial-gradient(2px 2px at 37% 28%, #fff 60%, transparent 61%),
+            radial-gradient(1.3px 1.3px at 52% 82%, #cdeeff 60%, transparent 61%),
+            radial-gradient(1.8px 1.8px at 66% 18%, #fff 60%, transparent 61%),
+            radial-gradient(1.2px 1.2px at 79% 54%, #ffe7a3 60%, transparent 61%),
+            radial-gradient(2px 2px at 91% 34%, #fff 60%, transparent 61%),
+            radial-gradient(1.4px 1.4px at 95% 88%, #ffd6f5 60%, transparent 61%),
+            radial-gradient(600px 300px at 12% -5%, rgba(255, 143, 216, 0.10), transparent 70%),
+            radial-gradient(700px 360px at 92% 105%, rgba(127, 227, 255, 0.08), transparent 70%);
+          animation: spEditTwinkle 4.5s ease-in-out infinite;
+        }
+
+        @keyframes spEditTwinkle {
+          0%, 100% { opacity: 0.35; }
+          50% { opacity: 1; }
+        }
+
+        /* 헤더 */
+        .etrylue-report-edit .editHero { margin-bottom: 26px !important; }
+
+        .etrylue-report-edit .editHeroTitle {
+          font-size: clamp(28px, 2.4vw, 36px) !important;
+          background: linear-gradient(100deg, #fff 0%, #ffd1f3 18%, #c9b8ff 36%, #fff 50%, #b8ecff 64%, #ffd1f3 82%, #fff 100%);
+          background-size: 220% 100%;
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          animation: spEditShimmer 6s linear infinite;
+          filter: drop-shadow(0 0 14px rgba(255, 160, 230, 0.35));
+        }
+
+        .etrylue-report-edit .editHeroTitle::after {
+          content: "✦";
+          display: inline-block;
+          margin-left: 0.35em;
+          font-size: 0.5em;
+          vertical-align: 0.7em;
+          -webkit-text-fill-color: var(--sp-gold);
+          animation: spEditSpark 2.4s ease-in-out infinite;
+        }
+
+        @keyframes spEditShimmer { to { background-position: -220% 0; } }
+
+        @keyframes spEditSpark {
+          0%, 100% { transform: scale(0.7) rotate(0deg); opacity: 0.5; }
+          50% { transform: scale(1.15) rotate(20deg); opacity: 1; }
+        }
+
+        /* 바깥 패널: 유리 + 펄빛 테두리 */
+        .etrylue-report-edit > section,
+        .etrylue-report-edit .editActionDock > section {
+          position: relative;
+          margin-bottom: 24px !important;
+          padding: clamp(20px, 1.7vw, 28px) !important;
+          border: 0 !important;
+          border-radius: 26px !important;
+          background: var(--sp-panel) !important;
+          box-shadow: var(--sp-glow) !important;
+          backdrop-filter: blur(16px) saturate(140%);
+          -webkit-backdrop-filter: blur(16px) saturate(140%);
+        }
+
+        .etrylue-report-edit > section::before,
+        .etrylue-report-edit .editActionDock > section::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          padding: 1.2px;
+          border-radius: inherit;
+          background: var(--sp-pearl);
+          background-size: 300% 300%;
+          -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+          pointer-events: none;
+          animation: spEditPearl 8s ease-in-out infinite;
+        }
+
+        @keyframes spEditPearl {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+        }
+
+        /* 패널 안 구분선 여유 */
+        .etrylue-report-edit > section [class*="border-t"][class*="pt-5"] {
+          margin-top: 26px !important;
+          padding-top: 26px !important;
+          border-top-style: dashed !important;
+          border-top-color: rgba(255, 220, 250, 0.18) !important;
+        }
+
+        /* 안쪽 카드 */
+        .etrylue-report-edit > section [class*="rounded-xl"][class*="border-white"],
+        .etrylue-report-edit > section [class*="rounded-2xl"][class*="border-white"],
+        .etrylue-report-edit > section [class*="rounded-[14px]"][class*="border-white"],
+        .etrylue-report-edit > section [class*="rounded-[16px]"][class*="border-white"] {
+          border-color: var(--sp-card-line) !important;
+          border-radius: 18px !important;
+          background: var(--sp-card) !important;
+          box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        /* 글자 대비·크기 보정 */
+        .etrylue-report-edit > section .text-xs.font-extrabold,
+        .etrylue-report-edit > section [class~="text-[13px]"].font-extrabold {
+          font-size: 12.5px !important;
+          color: #e6e1ff !important;
+          letter-spacing: 0.01em;
+        }
+
+        .etrylue-report-edit > section [class~="text-[11px]"] {
+          font-size: 12px !important;
+          line-height: 1.6 !important;
+        }
+
+        .etrylue-report-edit > section .text-xs:not(.font-extrabold):not(.font-black) {
+          line-height: 1.65 !important;
+        }
+
+        /* '기간 유형' 선택칸이 좁아 글자가 잘리던 문제 */
+        @media (min-width: 1024px) {
+          .etrylue-report-edit [class*="lg:grid-cols-[150px_"] {
+            grid-template-columns: 200px minmax(0, 1fr) auto !important;
+            gap: 14px !important;
+          }
+        }
+
+        /* 입력 */
+        .etrylue-report-edit .etrylue-field {
+          min-height: 46px;
+          border-radius: 14px !important;
+          border-color: rgba(255, 210, 245, 0.28) !important;
+          background: rgba(20, 10, 50, 0.45) !important;
+        }
+
+        .etrylue-report-edit .etrylue-field:focus {
+          border-color: var(--sp-pink) !important;
+          box-shadow: 0 0 0 3px rgba(255, 143, 216, 0.25), 0 0 18px rgba(255, 143, 216, 0.35) !important;
+        }
+
+        /* 버튼 */
+        .etrylue-report-edit button {
+          position: relative;
+          overflow: hidden;
+        }
+
+        .etrylue-report-edit .etrylue-primary-button,
+        .etrylue-report-edit .etrylue-secondary-button,
+        .etrylue-report-edit .etrylue-download-actions button,
+        .etrylue-report-edit .subBtn {
+          border-radius: 999px !important;
+          padding-left: 18px !important;
+          padding-right: 18px !important;
+        }
+
+        .etrylue-report-edit .etrylue-primary-button:not(:disabled) {
+          background: var(--sp-grad) !important;
+          color: var(--sp-ink) !important;
+          border-color: transparent !important;
+          box-shadow: 0 0 22px -4px rgba(255, 140, 220, 0.75) !important;
+        }
+
+        .etrylue-report-edit .etrylue-secondary-button,
+        .etrylue-report-edit .etrylue-download-actions button,
+        .etrylue-report-edit .subBtn {
+          border: 1px solid rgba(255, 210, 245, 0.32) !important;
+          background: rgba(255, 255, 255, 0.06) !important;
+        }
+
+        .etrylue-report-edit button:not(:disabled):hover {
+          transform: translateY(-1px);
+          box-shadow: 0 8px 24px -10px rgba(255, 120, 220, 0.75), 0 0 0 1px rgba(255, 200, 240, 0.35) !important;
+        }
+
+        .etrylue-report-edit button::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          bottom: 0;
+          left: -60%;
+          width: 40%;
+          background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+          transform: skewX(-20deg);
+          pointer-events: none;
+          opacity: 0;
+        }
+
+        .etrylue-report-edit button:not(:disabled):hover::after {
+          opacity: 1;
+          animation: spEditSweep 0.8s ease forwards;
+        }
+
+        @keyframes spEditSweep { to { left: 130%; } }
+
+        .etrylue-report-edit button:focus-visible,
+        .etrylue-report-edit a:focus-visible {
+          outline: 2px solid var(--sp-pink) !important;
+          outline-offset: 3px;
+        }
+
+        .etrylue-report-edit button:disabled {
+          cursor: not-allowed;
+        }
+
+        /* 다운로드·발행: 화면 하단에 떠 있는 고정 바 */
+        .etrylue-report-edit .editActionDock {
+          position: sticky;
+          bottom: 16px;
+          z-index: 30;
+          margin-top: 8px !important;
+        }
+
+        .etrylue-report-edit .editActionDock > section {
+          margin-bottom: 0 !important;
+          padding: 16px clamp(18px, 1.6vw, 26px) !important;
+          background: linear-gradient(160deg, rgba(62, 44, 120, 0.92), rgba(44, 32, 97, 0.92)) !important;
+          box-shadow: 0 -10px 40px -16px rgba(8, 5, 29, 0.7), 0 0 40px -12px rgba(255, 120, 220, 0.45) !important;
+        }
+
+        .etrylue-report-edit .editMetaLine {
+          margin-top: 14px !important;
+          padding: 0 6px;
+          font-size: 12px !important;
+          opacity: 0.85;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .etrylue-report-edit::before,
+          .etrylue-report-edit .editHeroTitle,
+          .etrylue-report-edit .editHeroTitle::after,
+          .etrylue-report-edit > section::before,
+          .etrylue-report-edit .editActionDock > section::before,
+          .etrylue-report-edit button:not(:disabled):hover::after {
+            animation: none !important;
+          }
         }
       `}</style>
     </>
