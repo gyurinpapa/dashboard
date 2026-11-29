@@ -498,16 +498,16 @@ export default function ReportsHomePage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-8 sm:px-6 lg:px-8">
+    <div className="sparkleReports min-h-screen bg-slate-50 px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto w-full max-w-[1440px]">
-        <div className="mb-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="srPanel mb-8 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
               <div className="mb-2 inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-[11px] font-semibold tracking-[0.12em] text-slate-500">
                 NATURE REPORT
               </div>
 
-              <div className="text-3xl font-bold tracking-tight text-slate-900">
+              <div className="srTitle text-3xl font-bold tracking-tight text-slate-900">
                 Automated Online Ads Reporting
               </div>
 
@@ -557,7 +557,7 @@ export default function ReportsHomePage() {
             {reportTypes.map((x) => (
               <button
                 key={x.key}
-                className="group rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition-all duration-200 hover:-translate-y-[2px] hover:border-slate-300 hover:shadow-md"
+                className="srType group rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-sm transition-all duration-200 hover:-translate-y-[2px] hover:border-slate-300 hover:shadow-md"
                 onClick={() => handleCreateDraft(x.key, `${x.title} - Draft`)}
               >
                 <div className="mb-3 inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold text-slate-500">
@@ -584,7 +584,7 @@ export default function ReportsHomePage() {
           </div>
         ) : null}
 
-        <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="srPanel rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="mb-5 flex flex-col gap-4">
             <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
               <div>
@@ -779,6 +779,191 @@ export default function ReportsHomePage() {
           )}
         </div>
       </div>
+      {/* Sparkle skin: report-builder와 같은 보라 그라데이션 + 펄 글래스 디자인으로 통일 (스타일만 덧씌움) */}
+      <style jsx global>{`
+        .sparkleReports {
+          --sp-pink: #ff8fd8;
+          --sp-lav: #b9a4ff;
+          --sp-sky: #7fe3ff;
+          --sp-gold: #ffe7a3;
+          --sp-ink: #2a1450;
+          --sp-grad: linear-gradient(120deg, var(--sp-pink), var(--sp-lav) 45%, var(--sp-sky));
+          --sp-pearl: linear-gradient(120deg, rgba(255, 143, 216, 0.75), rgba(185, 164, 255, 0.55), rgba(127, 227, 255, 0.75), rgba(255, 231, 163, 0.6), rgba(255, 143, 216, 0.75));
+          --sp-line: rgba(255, 220, 250, 0.16);
+          position: relative;
+          isolation: isolate;
+          color: #f7f7ff;
+          background:
+            radial-gradient(circle at 18% 0%, rgba(33, 223, 243, 0.10), transparent 30%),
+            radial-gradient(circle at 82% 12%, rgba(124, 92, 255, 0.18), transparent 34%),
+            linear-gradient(135deg, #251b4d 0%, #2c2061 48%, #211a46 100%) !important;
+          background-attachment: fixed !important;
+          padding-top: clamp(24px, 2.4vw, 40px) !important;
+          padding-bottom: 56px !important;
+        }
+
+        .sparkleReports::before {
+          content: "";
+          position: fixed;
+          inset: 0;
+          z-index: -1;
+          pointer-events: none;
+          background-image:
+            radial-gradient(1.6px 1.6px at 8% 12%, #fff 60%, transparent 61%),
+            radial-gradient(1.2px 1.2px at 22% 68%, #ffd6f5 60%, transparent 61%),
+            radial-gradient(2px 2px at 37% 28%, #fff 60%, transparent 61%),
+            radial-gradient(1.3px 1.3px at 52% 82%, #cdeeff 60%, transparent 61%),
+            radial-gradient(1.8px 1.8px at 66% 18%, #fff 60%, transparent 61%),
+            radial-gradient(1.2px 1.2px at 79% 54%, #ffe7a3 60%, transparent 61%),
+            radial-gradient(2px 2px at 91% 34%, #fff 60%, transparent 61%),
+            radial-gradient(1.4px 1.4px at 95% 88%, #ffd6f5 60%, transparent 61%);
+          animation: srTwinkle 4.5s ease-in-out infinite;
+        }
+
+        @keyframes srTwinkle {
+          0%, 100% { opacity: 0.35; }
+          50% { opacity: 1; }
+        }
+
+        /* 밝은 테마 색을 어두운 글래스 톤으로 */
+        .sparkleReports .bg-white { background: rgba(255, 255, 255, 0.07) !important; }
+        .sparkleReports .bg-slate-50,
+        .sparkleReports .bg-slate-100 { background: rgba(255, 255, 255, 0.05) !important; }
+        .sparkleReports .border-slate-200,
+        .sparkleReports .border-slate-300 { border-color: var(--sp-line) !important; }
+        .sparkleReports .text-slate-900 { color: #f7f7ff !important; }
+        .sparkleReports .text-slate-700 { color: #e6e1ff !important; }
+        .sparkleReports .text-slate-600,
+        .sparkleReports .text-slate-500 { color: #cfc9ee !important; }
+        .sparkleReports .text-slate-400 { color: #aaa6c9 !important; }
+        .sparkleReports .shadow-sm { box-shadow: none !important; }
+
+        .sparkleReports [class~="hover:bg-slate-50"]:hover,
+        .sparkleReports [class~="hover:bg-slate-100"]:hover { background: rgba(255, 255, 255, 0.09) !important; }
+
+        /* 상태 배지 */
+        .sparkleReports .bg-emerald-50 { background: rgba(110, 240, 190, 0.14) !important; border-color: rgba(110, 240, 190, 0.4) !important; color: #9ff5d8 !important; }
+        .sparkleReports .bg-amber-50 { background: rgba(255, 220, 140, 0.14) !important; border-color: rgba(255, 220, 140, 0.4) !important; color: #ffe7a3 !important; }
+        .sparkleReports .bg-red-50 { background: rgba(255, 140, 170, 0.12) !important; border-color: rgba(255, 150, 170, 0.45) !important; color: #ffc2d1 !important; }
+
+        /* 큰 패널: 유리 + 펄빛 테두리 */
+        .sparkleReports .srPanel {
+          position: relative;
+          border: 0 !important;
+          border-radius: 26px !important;
+          background: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.05)) !important;
+          box-shadow: 0 18px 44px -18px rgba(255, 120, 220, 0.45), 0 0 36px -14px rgba(140, 200, 255, 0.4) !important;
+          backdrop-filter: blur(16px) saturate(140%);
+          -webkit-backdrop-filter: blur(16px) saturate(140%);
+          padding: clamp(20px, 1.8vw, 30px) !important;
+        }
+
+        .sparkleReports .srPanel::before {
+          content: "";
+          position: absolute;
+          inset: 0;
+          padding: 1.2px;
+          border-radius: inherit;
+          background: var(--sp-pearl);
+          background-size: 300% 300%;
+          -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+          -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+          pointer-events: none;
+          animation: srPearl 8s ease-in-out infinite;
+        }
+
+        @keyframes srPearl {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+        }
+
+        .sparkleReports .srTitle {
+          background: linear-gradient(100deg, #fff 0%, #ffd1f3 18%, #c9b8ff 36%, #fff 50%, #b8ecff 64%, #ffd1f3 82%, #fff 100%);
+          background-size: 220% 100%;
+          -webkit-background-clip: text;
+          background-clip: text;
+          -webkit-text-fill-color: transparent;
+          animation: srShimmer 6s linear infinite;
+          filter: drop-shadow(0 0 14px rgba(255, 160, 230, 0.35));
+        }
+
+        .sparkleReports .srTitle::after {
+          content: "✦";
+          display: inline-block;
+          margin-left: 0.35em;
+          font-size: 0.5em;
+          vertical-align: 0.7em;
+          -webkit-text-fill-color: var(--sp-gold);
+        }
+
+        @keyframes srShimmer { to { background-position: -220% 0; } }
+
+        /* 보고서 유형 카드: 핵심 행동이라 더 눈에 띄게 */
+        .sparkleReports .srType {
+          border-radius: 22px !important;
+          border-color: rgba(255, 200, 240, 0.35) !important;
+          background: linear-gradient(150deg, rgba(255, 180, 235, 0.16), rgba(160, 200, 255, 0.07)) !important;
+          padding: 22px !important;
+        }
+
+        .sparkleReports .srType:hover {
+          background: linear-gradient(150deg, rgba(255, 180, 235, 0.28), rgba(160, 200, 255, 0.16)) !important;
+          box-shadow: 0 14px 34px -14px rgba(255, 120, 220, 0.7) !important;
+        }
+
+        .sparkleReports .srType > div:first-child {
+          background: var(--sp-grad) !important;
+          color: var(--sp-ink) !important;
+          border-color: transparent !important;
+          font-weight: 800 !important;
+        }
+
+        /* 버튼·입력 */
+        .sparkleReports button:not(.srType):not(.min-w-0) {
+          border-radius: 999px !important;
+          padding-left: 16px !important;
+          padding-right: 16px !important;
+          transition: transform 0.18s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .sparkleReports button:not(:disabled):not(.min-w-0):hover {
+          transform: translateY(-1px);
+          box-shadow: 0 8px 24px -10px rgba(255, 120, 220, 0.75) !important;
+        }
+
+        .sparkleReports input:not([type="checkbox"]) {
+          border-radius: 999px !important;
+          padding-left: 16px !important;
+          background: rgba(20, 10, 50, 0.45) !important;
+          color: #f7f7ff;
+        }
+
+        .sparkleReports input:not([type="checkbox"]):focus {
+          border-color: var(--sp-pink) !important;
+          box-shadow: 0 0 0 3px rgba(255, 143, 216, 0.25), 0 0 18px rgba(255, 143, 216, 0.35);
+        }
+
+        .sparkleReports input[type="checkbox"] { accent-color: var(--sp-pink); }
+
+        .sparkleReports button:focus-visible,
+        .sparkleReports input:focus-visible {
+          outline: 2px solid var(--sp-pink) !important;
+          outline-offset: 3px;
+        }
+
+        /* 광고주 폴더 묶음 */
+        .sparkleReports .overflow-hidden.rounded-2xl {
+          border-radius: 20px !important;
+          background: rgba(255, 255, 255, 0.045) !important;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .sparkleReports::before,
+          .sparkleReports .srPanel::before,
+          .sparkleReports .srTitle { animation: none !important; }
+        }
+      `}</style>
     </div>
   );
 }

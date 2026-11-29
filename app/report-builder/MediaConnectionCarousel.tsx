@@ -41,6 +41,7 @@ export default function MediaConnectionCarousel({ children }: { children: ReactN
           display: grid;
           grid-auto-flow: column;
           grid-auto-columns: calc((100% - 20px) / 3);
+          align-items: start;
           gap: 10px;
           overflow-x: scroll;
           overscroll-behavior-x: contain;
