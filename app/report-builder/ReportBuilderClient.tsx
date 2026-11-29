@@ -7836,23 +7836,30 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
           }
         `}</style>
 
-        {/* Sparkle skin: 로그인 후 작업 화면(.sparkleShell)에만 적용. 기능·배경은 그대로 두고 스타일만 덧씌움 */}
+        {/* Sparkle skin v2: 로그인 후 작업 화면(.sparkleShell)에만 적용. 기능·배경은 그대로 두고 스타일만 덧씌움 */}
         <style jsx global>{`
           .sparkleShell {
             --sp-pink: #ff8fd8;
             --sp-lav: #b9a4ff;
             --sp-sky: #7fe3ff;
             --sp-gold: #ffe7a3;
-            --sp-line: rgba(255, 210, 245, 0.28);
-            --sp-glow: 0 0 0 1px rgba(255, 190, 240, 0.18), 0 10px 30px -12px rgba(255, 120, 220, 0.45), 0 0 28px -8px rgba(140, 200, 255, 0.35);
+            --sp-ink: #2a1450;
             --sp-grad: linear-gradient(120deg, var(--sp-pink), var(--sp-lav) 45%, var(--sp-sky));
+            --sp-pearl: linear-gradient(120deg, rgba(255, 143, 216, 0.75), rgba(185, 164, 255, 0.55), rgba(127, 227, 255, 0.75), rgba(255, 231, 163, 0.6), rgba(255, 143, 216, 0.75));
+            --sp-panel: linear-gradient(160deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.05));
+            --sp-card: rgba(255, 255, 255, 0.055);
+            --sp-card-line: rgba(255, 220, 250, 0.16);
+            --sp-glow: 0 18px 44px -18px rgba(255, 120, 220, 0.45), 0 0 36px -14px rgba(140, 200, 255, 0.4);
+            --sp-gap: clamp(18px, 1.8vw, 28px);
+            --sp-pad: clamp(18px, 1.6vw, 26px);
             isolation: isolate;
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-            column-gap: 16px;
-            row-gap: 12px;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+            column-gap: var(--sp-gap);
+            row-gap: var(--sp-gap);
             align-items: start;
             align-self: flex-start;
+            padding: clamp(20px, 2vw, 32px) clamp(20px, 2.4vw, 40px) 48px !important;
           }
 
           /* 반짝이 별가루 (배경 위, 콘텐츠 아래) */
@@ -7873,22 +7880,29 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
               radial-gradient(2px 2px at 91% 34%, #fff 60%, transparent 61%),
               radial-gradient(1.4px 1.4px at 95% 88%, #ffd6f5 60%, transparent 61%),
               radial-gradient(1.5px 1.5px at 4% 92%, #cdeeff 60%, transparent 61%),
-              radial-gradient(1.1px 1.1px at 46% 50%, #fff 60%, transparent 61%);
+              radial-gradient(1.1px 1.1px at 46% 50%, #fff 60%, transparent 61%),
+              radial-gradient(600px 300px at 12% -5%, rgba(255, 143, 216, 0.10), transparent 70%),
+              radial-gradient(700px 360px at 92% 105%, rgba(127, 227, 255, 0.08), transparent 70%);
             animation: spTwinkle 4.5s ease-in-out infinite;
           }
 
           .sparkleShell::after {
-            transform: translate(3vw, 7vh) scale(1.1);
+            background-image:
+              radial-gradient(1.4px 1.4px at 14% 40%, #fff 60%, transparent 61%),
+              radial-gradient(1.2px 1.2px at 30% 90%, #ffd6f5 60%, transparent 61%),
+              radial-gradient(1.8px 1.8px at 58% 8%, #fff 60%, transparent 61%),
+              radial-gradient(1.2px 1.2px at 72% 72%, #cdeeff 60%, transparent 61%),
+              radial-gradient(1.6px 1.6px at 86% 14%, #ffe7a3 60%, transparent 61%),
+              radial-gradient(1.1px 1.1px at 40% 62%, #fff 60%, transparent 61%);
             animation-delay: -2.2s;
-            opacity: 0.7;
           }
 
           @keyframes spTwinkle {
-            0%, 100% { opacity: 0.25; }
-            50% { opacity: 0.95; }
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
           }
 
-          /* 그리드 배치: 넓은 화면 2단 */
+          /* ===== 그리드 배치 ===== */
           .sparkleShell > * {
             grid-column: 1 / -1;
             min-width: 0;
@@ -7897,59 +7911,36 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
           }
 
           .sparkleShell > .shellTitle { grid-row: 1; }
-          .sparkleShell > .shellAccount { grid-column: 1; grid-row: 2; }
-          .sparkleShell > .shellStep1 { grid-column: 1; grid-row: 3; }
-          .sparkleShell > .shellStep2 { grid-column: 2; grid-row: 2 / span 2; }
+          .sparkleShell > .shellAccount { grid-row: 2; }
+          .sparkleShell > .shellStep1 { grid-column: 1; grid-row: 3; align-self: stretch; }
+          .sparkleShell > .shellStep2 { grid-column: 2; grid-row: 3; align-self: stretch; }
 
-          .sparkleShell:not(:has(> .shellStep2)) > .shellAccount,
-          .sparkleShell:not(:has(> .shellStep2)) > .shellStep1 {
+          .sparkleShell:not(:has(> .shellStep2)) > .shellStep1,
+          .sparkleShell:not(:has(> .shellStep1)) > .shellStep2 {
             grid-column: 1 / -1;
           }
 
-          @media (max-width: 1180px) {
-            .sparkleShell { grid-template-columns: minmax(0, 1fr); }
-            .sparkleShell > .shellAccount,
-            .sparkleShell > .shellStep1,
-            .sparkleShell > .shellStep2 {
-              grid-column: 1;
-              grid-row: auto;
-            }
-          }
-
-          /* 코너 로고 */
-          .sparkleShell .builderCornerLogo {
-            top: 8px;
-            right: 18px;
-            filter: drop-shadow(0 0 10px rgba(255, 170, 235, 0.55));
-            animation: spFloat 5s ease-in-out infinite;
-          }
-
-          @keyframes spFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-4px); }
-          }
-
-          /* 타이틀: 펄 그라데이션 쉬머 + 별 */
+          /* ===== 타이틀 ===== */
           .sparkleShell > .shellTitle {
-            font-size: clamp(24px, 2.4vw, 34px) !important;
+            padding: 6px 120px 2px !important;
+            font-size: clamp(26px, 2.6vw, 38px) !important;
             line-height: 1.15;
-            padding: 4px 0 2px;
             background: linear-gradient(100deg, #fff 0%, #ffd1f3 18%, #c9b8ff 36%, #fff 50%, #b8ecff 64%, #ffd1f3 82%, #fff 100%) !important;
             background-size: 220% 100% !important;
             -webkit-background-clip: text !important;
             background-clip: text !important;
             -webkit-text-fill-color: transparent;
             animation: spShimmer 6s linear infinite;
-            filter: drop-shadow(0 0 14px rgba(255, 160, 230, 0.35));
+            filter: drop-shadow(0 0 16px rgba(255, 160, 230, 0.35));
           }
 
           .sparkleShell > .shellTitle::before,
           .sparkleShell > .shellTitle::after {
             content: "✦";
             display: inline-block;
-            margin: 0 0.35em;
-            font-size: 0.55em;
-            vertical-align: 0.6em;
+            margin: 0 0.4em;
+            font-size: 0.5em;
+            vertical-align: 0.65em;
             -webkit-text-fill-color: var(--sp-gold);
             animation: spSpark 2.4s ease-in-out infinite;
           }
@@ -7966,74 +7957,219 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
             50% { transform: scale(1.15) rotate(20deg); opacity: 1; }
           }
 
-          /* 카드: 글래스 + 펄 테두리 + 글로우 */
+          .sparkleShell .builderCornerLogo {
+            top: clamp(14px, 1.4vw, 24px);
+            right: clamp(20px, 2.4vw, 40px);
+            filter: drop-shadow(0 0 12px rgba(255, 170, 235, 0.55));
+            animation: spFloat 5s ease-in-out infinite;
+          }
+
+          @keyframes spFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+          }
+
+          /* ===== 바깥 패널: 계정 / STEP 1 / STEP 2 / 목록 ===== */
           .sparkleShell > .shellAccount,
-          .sparkleShell .panelCard,
-          .sparkleShell .selectionBar,
-          .sparkleShell > .shellStep2 > section > div:not(:first-child):not(:last-child) {
+          .sparkleShell > .shellStep1,
+          .sparkleShell > .shellStep2 > section,
+          .sparkleShell > .shellList {
             position: relative;
-            overflow: hidden;
-            background: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.07)) !important;
-            border: 1px solid var(--sp-line) !important;
-            border-radius: 20px !important;
+            border: 0 !important;
+            border-radius: 26px !important;
+            background: var(--sp-panel) !important;
             box-shadow: var(--sp-glow) !important;
-            backdrop-filter: blur(14px) saturate(140%);
-            -webkit-backdrop-filter: blur(14px) saturate(140%);
+            backdrop-filter: blur(16px) saturate(140%);
+            -webkit-backdrop-filter: blur(16px) saturate(140%);
+            padding: var(--sp-pad) !important;
           }
 
-          .sparkleShell > .shellAccount { padding: 12px 14px !important; gap: 10px !important; }
-          .sparkleShell .panelCard { padding: 12px 14px; }
-          .sparkleShell .selectionBar { padding: 8px 12px; }
-          .sparkleShell > .shellStep2 > section > div:not(:first-child):not(:last-child) {
-            padding: 10px 12px !important;
-            margin-top: 8px !important;
-          }
-
+          /* 펄빛이 흐르는 테두리 */
           .sparkleShell > .shellAccount::before,
-          .sparkleShell .panelCard::before,
-          .sparkleShell > .shellStep2 > section > div:not(:first-child):not(:last-child)::before {
+          .sparkleShell > .shellStep1::before,
+          .sparkleShell > .shellStep2 > section::before,
+          .sparkleShell > .shellList::before {
             content: "";
             position: absolute;
-            top: 0;
-            left: 16px;
-            right: 16px;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+            inset: 0;
+            padding: 1.2px;
+            border-radius: inherit;
+            background: var(--sp-pearl);
+            background-size: 300% 300%;
+            -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
             pointer-events: none;
+            animation: spPearl 8s ease-in-out infinite;
           }
 
-          /* workspace / 리포트 브랜딩 서브 카드 */
-          .sparkleShell > .shellAccount > div:last-child > div {
-            border-radius: 16px !important;
-            border-color: rgba(255, 210, 245, 0.22) !important;
-            background: rgba(255, 255, 255, 0.05) !important;
-            padding: 10px 12px !important;
+          @keyframes spPearl {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
           }
 
-          /* 섹션 헤더 간격 축소 */
-          .sparkleShell section > div:first-child { margin-bottom: 8px !important; }
+          /* 계정 바: 한 줄 배치 */
+          .sparkleShell > .shellAccount {
+            display: grid !important;
+            grid-template-columns: minmax(220px, 0.9fr) minmax(0, 2.1fr);
+            align-items: center;
+            gap: var(--sp-gap) !important;
+            padding: 18px var(--sp-pad) !important;
+          }
+
+          .sparkleShell > .shellAccount > div:first-child {
+            flex-direction: column;
+            align-items: flex-start !important;
+            gap: 12px !important;
+          }
+
+          .sparkleShell > .shellAccount > div:last-child {
+            gap: 16px !important;
+          }
+
+          /* STEP 패널: 세로 흐름 + 높이 맞춤 */
+          .sparkleShell > .shellStep1,
+          .sparkleShell > .shellStep2 > section {
+            display: flex !important;
+            flex-direction: column;
+            gap: 18px;
+          }
+
+          .sparkleShell > .shellStep2 {
+            display: flex;
+            border: 0;
+            padding: 0;
+          }
+
+          .sparkleShell > .shellStep2 > section {
+            flex: 1;
+            margin: 0 !important;
+          }
+
+          /* STEP 헤더 */
+          .sparkleShell > .shellStep1 > div:first-child,
+          .sparkleShell > .shellStep2 > section > div:first-child {
+            margin: 0 !important;
+            padding-bottom: 14px;
+            border-bottom: 1px dashed rgba(255, 220, 250, 0.18);
+            align-items: center !important;
+          }
+
+          .sparkleShell > .shellStep1 h2,
+          .sparkleShell > .shellStep2 h2 {
+            font-size: clamp(19px, 1.4vw, 22px) !important;
+            letter-spacing: -0.01em;
+          }
+
+          .sparkleShell > .shellStep1 > div:first-child div + div,
+          .sparkleShell > .shellStep2 > section > div:first-child > div > div + div {
+            margin-top: 6px !important;
+            opacity: 0.82;
+            line-height: 1.5;
+          }
 
           /* STEP 배지 */
           .sparkleShell section > div:first-child span:first-child {
+            padding: 4px 10px !important;
             background: var(--sp-grad) !important;
-            color: #2a1450 !important;
+            color: var(--sp-ink) !important;
             border-radius: 999px !important;
-            box-shadow: 0 0 14px rgba(255, 150, 225, 0.55);
+            box-shadow: 0 0 16px rgba(255, 150, 225, 0.55);
             font-weight: 800 !important;
+            letter-spacing: 0.04em;
           }
 
-          /* 버튼: 알약형 + 호버 글로우 + 빛 스윕 */
+          /* ===== 안쪽 카드 ===== */
+          .sparkleShell .panelCard,
+          .sparkleShell .selectionBar,
+          .sparkleShell > .shellStep2 > section > div:not(:first-child):not(:last-child),
+          .sparkleShell > .shellAccount > div:last-child > div {
+            position: relative;
+            margin: 0 !important;
+            border: 1px solid var(--sp-card-line) !important;
+            border-radius: 18px !important;
+            background: var(--sp-card) !important;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+          }
+
+          .sparkleShell > .shellAccount > div:last-child > div { padding: 14px 16px !important; }
+          .sparkleShell .selectionBar { padding: 12px 16px !important; }
+          .sparkleShell > .shellStep2 > section > div:not(:first-child):not(:last-child) { padding: 18px !important; }
+
+          .sparkleShell > .shellStep2 > section > div:not(:first-child):not(:last-child) > div:first-child {
+            margin-bottom: 4px;
+          }
+
+          .sparkleShell > .shellStep2 > section > div:not(:first-child):not(:last-child) > div[style*="grid"],
+          .sparkleShell > .shellStep2 > section > div:not(:first-child):not(:last-child) > div:last-child {
+            margin-top: 12px !important;
+            gap: 14px !important;
+          }
+
+          /* STEP 1 카드: 남는 높이를 채우고 항목은 세로로 */
+          .sparkleShell > .shellStep1 .panelCard {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            padding: 20px !important;
+          }
+
+          .sparkleShell > .shellStep1 .panelCard > div:first-child {
+            grid-template-columns: minmax(0, 1fr) !important;
+            gap: 20px !important;
+          }
+
+          .sparkleShell > .shellStep1 .panelCard > div:first-child > div + div {
+            border-left: 0 !important;
+            padding-left: 0 !important;
+            padding-top: 20px;
+            border-top: 1px dashed rgba(255, 220, 250, 0.18);
+          }
+
+          .sparkleShell > .shellStep1 .panelCard > details {
+            margin-top: auto !important;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.07);
+          }
+
+          /* STEP 2: 유형 카드를 맨 아래(최종 행동)로 */
+          .sparkleShell > .shellStep2 > section > div:last-child {
+            margin-top: auto !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 14px !important;
+          }
+
+          /* ===== 버튼 ===== */
           .sparkleShell button {
             position: relative;
             overflow: hidden;
             border-radius: 999px !important;
-            border: 1px solid rgba(255, 210, 245, 0.35) !important;
+            border: 1px solid rgba(255, 210, 245, 0.32) !important;
+          }
+
+          .sparkleShell button.subBtn:not(.dataSourceBtn):not(.typeCard),
+          .sparkleShell button.filterBtn,
+          .sparkleShell button.deleteBtn {
+            padding-left: 16px !important;
+            padding-right: 16px !important;
           }
 
           .sparkleShell button:hover:not(:disabled) {
             transform: translateY(-1px);
             border-color: rgba(255, 200, 240, 0.8) !important;
-            box-shadow: 0 6px 22px -8px rgba(255, 120, 220, 0.7), 0 0 0 1px rgba(255, 200, 240, 0.35) !important;
+            box-shadow: 0 8px 24px -10px rgba(255, 120, 220, 0.75), 0 0 0 1px rgba(255, 200, 240, 0.35) !important;
+          }
+
+          .sparkleShell button:focus-visible,
+          .sparkleShell summary:focus-visible {
+            outline: 2px solid var(--sp-pink) !important;
+            outline-offset: 3px;
+          }
+
+          .sparkleShell button:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
           }
 
           .sparkleShell button::after {
@@ -8058,7 +8194,7 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
 
           .sparkleShell .filterBtnActive {
             background: var(--sp-grad) !important;
-            color: #2a1450 !important;
+            color: var(--sp-ink) !important;
             border-color: transparent !important;
             box-shadow: 0 0 22px -4px rgba(255, 140, 220, 0.75) !important;
           }
@@ -8072,32 +8208,26 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
 
           .sparkleShell .dataSourceBtn {
             min-height: 0 !important;
-            padding: 10px 12px !important;
+            padding: 14px 16px !important;
           }
 
           .sparkleShell > .shellStep2 > section > div > div > button.subBtn:not(.dataSourceBtn) {
             min-height: 0 !important;
             height: auto !important;
-            padding: 10px 12px !important;
-          }
-
-          /* 보고서 유형 카드: 한 줄 4개 */
-          .sparkleShell > .shellStep2 > section > div:last-child {
-            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-            gap: 10px !important;
-            margin-top: 10px !important;
+            padding: 16px !important;
           }
 
           .sparkleShell .typeCard {
-            padding: 12px 14px !important;
-            background: linear-gradient(150deg, rgba(255, 180, 235, 0.16), rgba(160, 200, 255, 0.08)) !important;
+            min-height: 64px;
+            padding: 16px 18px !important;
+            background: linear-gradient(150deg, rgba(255, 180, 235, 0.18), rgba(160, 200, 255, 0.08)) !important;
+            border-color: rgba(255, 200, 240, 0.4) !important;
           }
 
           .sparkleShell .typeCard:hover:not(:disabled) {
-            background: linear-gradient(150deg, rgba(255, 180, 235, 0.3), rgba(160, 200, 255, 0.18)) !important;
+            background: linear-gradient(150deg, rgba(255, 180, 235, 0.32), rgba(160, 200, 255, 0.18)) !important;
           }
 
-          /* 유형 카드 상단 액센트(기존 ::before)를 펄 그라데이션으로 */
           .sparkleShell .typeCard::before {
             background: var(--sp-grad) !important;
             box-shadow: 0 0 10px rgba(255, 150, 225, 0.6);
@@ -8105,12 +8235,13 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
 
           .sparkleShell .deleteBtn { border-color: rgba(255, 150, 170, 0.45) !important; }
 
-          /* 입력 / 셀렉트 */
+          /* ===== 입력 / 셀렉트 ===== */
           .sparkleShell .neoField,
           .sparkleShell input,
           .sparkleShell select {
+            min-height: 46px;
             border-radius: 14px !important;
-            border: 1px solid rgba(255, 210, 245, 0.3) !important;
+            border: 1px solid rgba(255, 210, 245, 0.28) !important;
             background: rgba(20, 10, 50, 0.45) !important;
           }
 
@@ -8125,10 +8256,37 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
           .sparkleShell .advertiserSelectArrow {
             border-radius: 10px !important;
             background: var(--sp-grad) !important;
-            color: #2a1450 !important;
+            color: var(--sp-ink) !important;
           }
 
+          .sparkleShell .interactiveSummary { cursor: pointer; }
           .sparkleShell .interactiveSummary::marker { color: var(--sp-pink); }
+
+          /* ===== 리포트 목록 ===== */
+          .sparkleShell > .shellList {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+          }
+
+          .sparkleShell > .shellList > * { margin-top: 0 !important; }
+
+          /* ===== 반응형 ===== */
+          @media (max-width: 1180px) {
+            .sparkleShell { grid-template-columns: minmax(0, 1fr); }
+            .sparkleShell > .shellStep1,
+            .sparkleShell > .shellStep2 {
+              grid-column: 1;
+              grid-row: auto;
+            }
+          }
+
+          @media (max-width: 760px) {
+            .sparkleShell > .shellAccount { grid-template-columns: minmax(0, 1fr); }
+            .sparkleShell > .shellAccount > div:last-child { grid-template-columns: minmax(0, 1fr) !important; }
+            .sparkleShell > .shellStep2 > section > div:last-child { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+            .sparkleShell > .shellTitle { padding: 6px 0 2px !important; }
+          }
 
           @media (prefers-reduced-motion: reduce) {
             .sparkleShell::before,
@@ -8137,6 +8295,8 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
             .sparkleShell > .shellTitle::before,
             .sparkleShell > .shellTitle::after,
             .sparkleShell .builderCornerLogo,
+            .sparkleShell > *::before,
+            .sparkleShell > .shellStep2 > section::before,
             .sparkleShell button:hover:not(:disabled)::after {
               animation: none !important;
             }
