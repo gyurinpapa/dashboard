@@ -3766,8 +3766,8 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
   const containerStyle: React.CSSProperties = {
     position: "relative",
     width: "100%",
-    maxWidth: 1200,
-    padding: 24,
+    maxWidth: showWorkspaceShell ? "none" : 1200,
+    padding: showWorkspaceShell ? "12px 18px 20px" : 24,
     marginBlock: showWorkspaceShell ? undefined : "auto",
   };
 
@@ -3790,7 +3790,7 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
         minHeight: "100vh",
       }}
     >
-      <div style={containerStyle}>
+      <div style={containerStyle} className={showWorkspaceShell ? "sparkleShell" : undefined}>
         {showWorkspaceShell ? (
           <div className="builderCornerLogo" aria-label="Etrylue">
             <img
@@ -3865,6 +3865,7 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
         ) : null}
 
         <h1
+          className="shellTitle"
           style={{
             fontSize: showWorkspaceShell ? 36 : "clamp(22px, 2.4vw, 30px)",
             fontWeight: 900,
@@ -3881,6 +3882,7 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
         </h1>
 
         <div
+          className="shellAccount"
           style={{
             background: showWorkspaceShell
               ? "linear-gradient(160deg, rgba(57, 43, 112, 0.94), rgba(47, 35, 96, 0.92))"
@@ -4277,7 +4279,7 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
         </div>
 
         {canManageAdvertisers && showAuthenticatedUi ? (
-          <section style={{ marginTop: 28 }}>
+          <section className="shellStep1" style={{ marginTop: 28 }}>
             <div
               style={{
                 display: "flex",
@@ -5709,20 +5711,20 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
             ) : null}
           </section>
         ) : localMsg ? (
-          <div className="infoMsg" style={{ marginTop: 28 }}>
+          <div className="infoMsg shellFull" style={{ marginTop: 28 }}>
             {localMsg}
           </div>
         ) : null}
 
         {canCreateReport && showAuthenticatedUi && creationAccess.blocked ? (
-          <div className="infoMsg" role="status" style={{ marginTop: 28 }}>
+          <div className="infoMsg shellFull" role="status" style={{ marginTop: 28 }}>
             <p>{creationAccess.message}</p>
             {creationAccess.denied ? <Link prefetch={false} href="/pricing">이용권 구매하기</Link> : null}
             {creationAccess.failed ? <button type="button" onClick={creationAccess.refresh}>이용권 다시 확인</button> : null}
           </div>
         ) : null}
         {canCreateReport && showAuthenticatedUi ? (
-          <fieldset disabled={creationAccess.blocked} inert={creationAccess.blocked} aria-label="새 리포트 설정" style={{ border: 0, padding: 0, margin: 0, minWidth: 0, opacity: creationAccess.blocked ? 0.5 : 1 }}>
+          <fieldset className="shellStep2" disabled={creationAccess.blocked} inert={creationAccess.blocked} aria-label="새 리포트 설정" style={{ border: 0, padding: 0, margin: 0, minWidth: 0, opacity: creationAccess.blocked ? 0.5 : 1 }}>
           <section style={{ marginTop: 28 }}>
             <div
               style={{
@@ -6853,7 +6855,7 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
         ) : null}
 
         {showWorkspaceShell && !showAuthenticatedUi ? (
-          <section style={{ marginTop: 40 }} aria-busy="true">
+          <section className="shellList" style={{ marginTop: 40 }} aria-busy="true">
             <h2 style={{ fontSize: 20, fontWeight: 800 }}>내 리포트 목록</h2>
             <p role="status" aria-live="polite" style={{ color: "#d7d5ec", fontSize: 13 }}>
               선택한 워크스페이스의 목록을 불러오는 중...
@@ -6862,7 +6864,7 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
         ) : null}
 
         {showAuthenticatedUi ? (
-          <section style={{ marginTop: 40 }}>
+          <section className="shellList" style={{ marginTop: 40 }}>
             <div
               style={{
                 display: "flex",
@@ -7831,6 +7833,313 @@ export default function ReportBuilderPage({ showBillingTest = false, enforceTest
           .virtualSpacer {
             position: relative;
             width: 100%;
+          }
+        `}</style>
+
+        {/* Sparkle skin: 로그인 후 작업 화면(.sparkleShell)에만 적용. 기능·배경은 그대로 두고 스타일만 덧씌움 */}
+        <style jsx global>{`
+          .sparkleShell {
+            --sp-pink: #ff8fd8;
+            --sp-lav: #b9a4ff;
+            --sp-sky: #7fe3ff;
+            --sp-gold: #ffe7a3;
+            --sp-line: rgba(255, 210, 245, 0.28);
+            --sp-glow: 0 0 0 1px rgba(255, 190, 240, 0.18), 0 10px 30px -12px rgba(255, 120, 220, 0.45), 0 0 28px -8px rgba(140, 200, 255, 0.35);
+            --sp-grad: linear-gradient(120deg, var(--sp-pink), var(--sp-lav) 45%, var(--sp-sky));
+            isolation: isolate;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+            column-gap: 16px;
+            row-gap: 12px;
+            align-items: start;
+            align-self: flex-start;
+          }
+
+          /* 반짝이 별가루 (배경 위, 콘텐츠 아래) */
+          .sparkleShell::before,
+          .sparkleShell::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background-image:
+              radial-gradient(1.6px 1.6px at 8% 12%, #fff 60%, transparent 61%),
+              radial-gradient(1.2px 1.2px at 22% 68%, #ffd6f5 60%, transparent 61%),
+              radial-gradient(2px 2px at 37% 28%, #fff 60%, transparent 61%),
+              radial-gradient(1.3px 1.3px at 52% 82%, #cdeeff 60%, transparent 61%),
+              radial-gradient(1.8px 1.8px at 66% 18%, #fff 60%, transparent 61%),
+              radial-gradient(1.2px 1.2px at 79% 54%, #ffe7a3 60%, transparent 61%),
+              radial-gradient(2px 2px at 91% 34%, #fff 60%, transparent 61%),
+              radial-gradient(1.4px 1.4px at 95% 88%, #ffd6f5 60%, transparent 61%),
+              radial-gradient(1.5px 1.5px at 4% 92%, #cdeeff 60%, transparent 61%),
+              radial-gradient(1.1px 1.1px at 46% 50%, #fff 60%, transparent 61%);
+            animation: spTwinkle 4.5s ease-in-out infinite;
+          }
+
+          .sparkleShell::after {
+            transform: translate(3vw, 7vh) scale(1.1);
+            animation-delay: -2.2s;
+            opacity: 0.7;
+          }
+
+          @keyframes spTwinkle {
+            0%, 100% { opacity: 0.25; }
+            50% { opacity: 0.95; }
+          }
+
+          /* 그리드 배치: 넓은 화면 2단 */
+          .sparkleShell > * {
+            grid-column: 1 / -1;
+            min-width: 0;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+          }
+
+          .sparkleShell > .shellTitle { grid-row: 1; }
+          .sparkleShell > .shellAccount { grid-column: 1; grid-row: 2; }
+          .sparkleShell > .shellStep1 { grid-column: 1; grid-row: 3; }
+          .sparkleShell > .shellStep2 { grid-column: 2; grid-row: 2 / span 2; }
+
+          .sparkleShell:not(:has(> .shellStep2)) > .shellAccount,
+          .sparkleShell:not(:has(> .shellStep2)) > .shellStep1 {
+            grid-column: 1 / -1;
+          }
+
+          @media (max-width: 1180px) {
+            .sparkleShell { grid-template-columns: minmax(0, 1fr); }
+            .sparkleShell > .shellAccount,
+            .sparkleShell > .shellStep1,
+            .sparkleShell > .shellStep2 {
+              grid-column: 1;
+              grid-row: auto;
+            }
+          }
+
+          /* 코너 로고 */
+          .sparkleShell .builderCornerLogo {
+            top: 8px;
+            right: 18px;
+            filter: drop-shadow(0 0 10px rgba(255, 170, 235, 0.55));
+            animation: spFloat 5s ease-in-out infinite;
+          }
+
+          @keyframes spFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+          }
+
+          /* 타이틀: 펄 그라데이션 쉬머 + 별 */
+          .sparkleShell > .shellTitle {
+            font-size: clamp(24px, 2.4vw, 34px) !important;
+            line-height: 1.15;
+            padding: 4px 0 2px;
+            background: linear-gradient(100deg, #fff 0%, #ffd1f3 18%, #c9b8ff 36%, #fff 50%, #b8ecff 64%, #ffd1f3 82%, #fff 100%) !important;
+            background-size: 220% 100% !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent;
+            animation: spShimmer 6s linear infinite;
+            filter: drop-shadow(0 0 14px rgba(255, 160, 230, 0.35));
+          }
+
+          .sparkleShell > .shellTitle::before,
+          .sparkleShell > .shellTitle::after {
+            content: "✦";
+            display: inline-block;
+            margin: 0 0.35em;
+            font-size: 0.55em;
+            vertical-align: 0.6em;
+            -webkit-text-fill-color: var(--sp-gold);
+            animation: spSpark 2.4s ease-in-out infinite;
+          }
+
+          .sparkleShell > .shellTitle::after {
+            animation-delay: -1.2s;
+            -webkit-text-fill-color: var(--sp-sky);
+          }
+
+          @keyframes spShimmer { to { background-position: -220% 0; } }
+
+          @keyframes spSpark {
+            0%, 100% { transform: scale(0.7) rotate(0deg); opacity: 0.5; }
+            50% { transform: scale(1.15) rotate(20deg); opacity: 1; }
+          }
+
+          /* 카드: 글래스 + 펄 테두리 + 글로우 */
+          .sparkleShell > .shellAccount,
+          .sparkleShell .panelCard,
+          .sparkleShell .selectionBar,
+          .sparkleShell > .shellStep2 > section > div:not(:first-child):not(:last-child) {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.07)) !important;
+            border: 1px solid var(--sp-line) !important;
+            border-radius: 20px !important;
+            box-shadow: var(--sp-glow) !important;
+            backdrop-filter: blur(14px) saturate(140%);
+            -webkit-backdrop-filter: blur(14px) saturate(140%);
+          }
+
+          .sparkleShell > .shellAccount { padding: 12px 14px !important; gap: 10px !important; }
+          .sparkleShell .panelCard { padding: 12px 14px; }
+          .sparkleShell .selectionBar { padding: 8px 12px; }
+          .sparkleShell > .shellStep2 > section > div:not(:first-child):not(:last-child) {
+            padding: 10px 12px !important;
+            margin-top: 8px !important;
+          }
+
+          .sparkleShell > .shellAccount::before,
+          .sparkleShell .panelCard::before,
+          .sparkleShell > .shellStep2 > section > div:not(:first-child):not(:last-child)::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 16px;
+            right: 16px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+            pointer-events: none;
+          }
+
+          /* workspace / 리포트 브랜딩 서브 카드 */
+          .sparkleShell > .shellAccount > div:last-child > div {
+            border-radius: 16px !important;
+            border-color: rgba(255, 210, 245, 0.22) !important;
+            background: rgba(255, 255, 255, 0.05) !important;
+            padding: 10px 12px !important;
+          }
+
+          /* 섹션 헤더 간격 축소 */
+          .sparkleShell section > div:first-child { margin-bottom: 8px !important; }
+
+          /* STEP 배지 */
+          .sparkleShell section > div:first-child span:first-child {
+            background: var(--sp-grad) !important;
+            color: #2a1450 !important;
+            border-radius: 999px !important;
+            box-shadow: 0 0 14px rgba(255, 150, 225, 0.55);
+            font-weight: 800 !important;
+          }
+
+          /* 버튼: 알약형 + 호버 글로우 + 빛 스윕 */
+          .sparkleShell button {
+            position: relative;
+            overflow: hidden;
+            border-radius: 999px !important;
+            border: 1px solid rgba(255, 210, 245, 0.35) !important;
+          }
+
+          .sparkleShell button:hover:not(:disabled) {
+            transform: translateY(-1px);
+            border-color: rgba(255, 200, 240, 0.8) !important;
+            box-shadow: 0 6px 22px -8px rgba(255, 120, 220, 0.7), 0 0 0 1px rgba(255, 200, 240, 0.35) !important;
+          }
+
+          .sparkleShell button::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: -60%;
+            width: 40%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            transform: skewX(-20deg);
+            pointer-events: none;
+            opacity: 0;
+          }
+
+          .sparkleShell button:hover:not(:disabled)::after {
+            opacity: 1;
+            animation: spSweep 0.8s ease forwards;
+          }
+
+          @keyframes spSweep { to { left: 130%; } }
+
+          .sparkleShell .filterBtnActive {
+            background: var(--sp-grad) !important;
+            color: #2a1450 !important;
+            border-color: transparent !important;
+            box-shadow: 0 0 22px -4px rgba(255, 140, 220, 0.75) !important;
+          }
+
+          /* 큰 카드형 버튼 */
+          .sparkleShell .dataSourceBtn,
+          .sparkleShell .typeCard,
+          .sparkleShell > .shellStep2 > section > div button.subBtn {
+            border-radius: 18px !important;
+          }
+
+          .sparkleShell .dataSourceBtn {
+            min-height: 0 !important;
+            padding: 10px 12px !important;
+          }
+
+          .sparkleShell > .shellStep2 > section > div > div > button.subBtn:not(.dataSourceBtn) {
+            min-height: 0 !important;
+            height: auto !important;
+            padding: 10px 12px !important;
+          }
+
+          /* 보고서 유형 카드: 한 줄 4개 */
+          .sparkleShell > .shellStep2 > section > div:last-child {
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 10px !important;
+            margin-top: 10px !important;
+          }
+
+          .sparkleShell .typeCard {
+            padding: 12px 14px !important;
+            background: linear-gradient(150deg, rgba(255, 180, 235, 0.16), rgba(160, 200, 255, 0.08)) !important;
+          }
+
+          .sparkleShell .typeCard:hover:not(:disabled) {
+            background: linear-gradient(150deg, rgba(255, 180, 235, 0.3), rgba(160, 200, 255, 0.18)) !important;
+          }
+
+          /* 유형 카드 상단 액센트(기존 ::before)를 펄 그라데이션으로 */
+          .sparkleShell .typeCard::before {
+            background: var(--sp-grad) !important;
+            box-shadow: 0 0 10px rgba(255, 150, 225, 0.6);
+          }
+
+          .sparkleShell .deleteBtn { border-color: rgba(255, 150, 170, 0.45) !important; }
+
+          /* 입력 / 셀렉트 */
+          .sparkleShell .neoField,
+          .sparkleShell input,
+          .sparkleShell select {
+            border-radius: 14px !important;
+            border: 1px solid rgba(255, 210, 245, 0.3) !important;
+            background: rgba(20, 10, 50, 0.45) !important;
+          }
+
+          .sparkleShell .neoField:focus,
+          .sparkleShell input:focus,
+          .sparkleShell select:focus {
+            outline: none !important;
+            border-color: var(--sp-pink) !important;
+            box-shadow: 0 0 0 3px rgba(255, 143, 216, 0.25), 0 0 18px rgba(255, 143, 216, 0.35) !important;
+          }
+
+          .sparkleShell .advertiserSelectArrow {
+            border-radius: 10px !important;
+            background: var(--sp-grad) !important;
+            color: #2a1450 !important;
+          }
+
+          .sparkleShell .interactiveSummary::marker { color: var(--sp-pink); }
+
+          @media (prefers-reduced-motion: reduce) {
+            .sparkleShell::before,
+            .sparkleShell::after,
+            .sparkleShell > .shellTitle,
+            .sparkleShell > .shellTitle::before,
+            .sparkleShell > .shellTitle::after,
+            .sparkleShell .builderCornerLogo,
+            .sparkleShell button:hover:not(:disabled)::after {
+              animation: none !important;
+            }
           }
         `}</style>
       </div>
